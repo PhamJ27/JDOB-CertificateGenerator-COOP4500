@@ -65,7 +65,7 @@ def statcounter():
         reader = csv.DictReader(csvfile)
         for row in reader:
             Certificate = row['Certificate']
-            studentcount = + studentcount + 1
+            studentcount += 1
             if  (Certificate == "High Honor's"):
                 HighH += 1
             elif (Certificate == "Honorable Mention"):
