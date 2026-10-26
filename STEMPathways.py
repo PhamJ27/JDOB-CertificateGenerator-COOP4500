@@ -21,8 +21,15 @@ import time
 
 TemplateRecognition = ".\STEM_Pathways\STEM Pathways Ceremony Certificate - RecognitionTemplate.docx"
 TemplateAchievement = ".\STEM_Pathways\STEM Pathways Ceremony Certificate - AchievementTemplate.docx"
-SpreadSheet = ".\STEM_Pathways\Processed_Induction_Ceremony_v3 - AIO.csv"
-#real sheets
+SpreadSheet         = ".\STEM_Pathways\Processed_Induction_Ceremony_v3 - AIO.csv"
+# real sheets - for comsci and engineering
+
+# TemplateRecognition = ".\STEM_Pathways\STEM Pathways Ceremony Certificate - RecognitionTemplate-MATH.docx"
+# TemplateAchievement = ".\STEM_Pathways\STEM Pathways Ceremony Certificate - AchievementTemplate-MATHs.docx"
+# SpreadSheet         = ".\STEM_Pathways\Processed_Induction_Ceremony_v4-MATH.csv"
+#real sheets - math
+
+
 
 #if you're doing a folder, the relative paths require .\ and the rest of the paths can be copied with "Ctrl + Shift + C".
 # be sure to remove the quotation marks before putting it in.
@@ -190,7 +197,11 @@ def createCertificates(spreadsheet, month, year, day):
         output_folder.mkdir(parents=True, exist_ok=True)
 
         filename = (f"{year}-{month:02d}-{day:02d}-STEMPathwaysCertificates")
-        # Grade - GradeLevels( 08, 09, 10, 11, 12) - Year Range - Term - TermNumber (1, 2, 3, 4)
+        # Year-Month-Day-STEMPathwaysCertificates
+
+        # filename = (f"{year}-{month:02d}-{day:02d}-STEMPathwaysCertificates-MATH")
+        # Year-Month-Day-STEMPathwaysCertificates-MATH
+
         master.save(output_folder / (filename + ".docx"))
         convert((output_folder / (filename + ".docx")), (output_folder / (filename + ".pdf")))
     # until it's done reading all_docs
@@ -202,8 +213,9 @@ def createCertificates(spreadsheet, month, year, day):
     print("Certificates printed from: " + SpreadSheet + " are complete. They are stored in the output folder.")
 
 if __name__ == '__main__':
-    # year = 2009
-    # month = 5
+    # year = 2026
+    # month = 10
+    # day = 22
     # YearOfGraduation = 2030
     #manually inputted year and month
 
