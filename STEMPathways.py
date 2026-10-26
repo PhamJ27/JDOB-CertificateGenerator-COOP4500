@@ -46,11 +46,9 @@ month       = datetime.datetime.now().month
 monthWord   = monthDict.get(month)
 day         = datetime.datetime.now().day
 
-
 studentcount                = 0
 InductionCount              = 0
 AchievementCount            = 0
-
 
 needInfo = False
 
