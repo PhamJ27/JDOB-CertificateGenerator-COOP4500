@@ -24,7 +24,7 @@ import time
 # example template and sheet
 
 Template    = '.\input\AwardTemplate20XX-20XX-ForCG.docx'
-SpreadSheet = '.\input\Processed_Report10thgrade.csv'
+SpreadSheet = '.\input\Processed_Report9thgrade.csv'
 #real sheets
 
 #if you're doing a folder, the relative paths require .\ and the rest of the paths can be copied with "Ctrl + Shift + C".
@@ -374,7 +374,8 @@ def createCertificates(spreadsheet, month, year):
     if all_docs:
         master = Composer(all_docs[0])
         for doc in all_docs[1:]:
-            master.doc.add_page_break()  # ensure each student starts on a new page
+            first_par = doc.paragraphs[0]
+            first_par.paragraph_format.page_break_before = True
             master.append(doc)
         with open(SpreadSheet, encoding='utf-8-sig') as csvfile:
             reader = csv.DictReader(csvfile)
