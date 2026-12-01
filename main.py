@@ -24,7 +24,7 @@ import time
 # example template and sheet
 
 Template    = '.\input\AwardTemplate20XX-20XX-ForCG.docx'
-SpreadSheet = '.\input\Processed_Report1-Revised.csv'
+SpreadSheet = '.\input\Processed_Report10thgrade.csv'
 #real sheets
 
 #if you're doing a folder, the relative paths require .\ and the rest of the paths can be copied with "Ctrl + Shift + C".
@@ -52,6 +52,9 @@ HighH           = 0
 HRolls          = 0
 HMention        = 0
 
+term = str(1)       #needs to be a STRING, so just write this or make it noen to be based on the current month
+# term = None
+
 needInfo = False
 
 def statcounter():
@@ -66,7 +69,7 @@ def statcounter():
         for row in reader:
             Certificate = row['Certificate']
             studentcount += 1
-            if  (Certificate == "High Honor's"):
+            if  (Certificate == "High Honors"):
                 HighH += 1
             elif (Certificate == "Honorable Mention"):
                 HMention += 1
@@ -76,8 +79,11 @@ def statcounter():
 
 def yearCalc(yearOfGraduation):
     global year
+    global month
     yearOfGraduation = int(yearOfGraduation)
     yearsLeft = yearOfGraduation - year
+    if ( (deTERMine(month) == 2) or (deTERMine(month) == 1)  ):
+        yearsLeft -= 1
     match (yearsLeft):
         case 5:
             return 7
@@ -148,6 +154,18 @@ def deTERMineSUFFIX(month):
     else:
         print("ERROR: NOT A MONTH TO APPLY SUFFIX")
 
+def manualNumberSuffix(num):
+    number = int(num)
+    if (number == 1):
+        return "st"
+    elif (number == 2):
+        return "nd"
+    elif (number == 3):
+        return "rd"
+    elif (number == -1):
+        print("ERROR: ")
+    else:  # or (int(month) == 5) or (int(month) == 6) #tbh works with everything else
+        return "th"
 
 def schoolYearCalc(year, month):
     if month.isdigit():
@@ -208,7 +226,7 @@ def replace_in_paragraph(paragraph, old, new, font_name, size, bold, superscript
 
 
 def fileCheck():
-    print(os.getcwd())
+    # print("Current working Directory: ", os.getcwd())
 
     if ( (os.path.exists(SpreadSheet) and SpreadSheet.endswith('.csv')) and (os.path.exists(Template) and Template.endswith('.docx'))):
         print("Both the spreadsheet filepaths are valid")
@@ -260,6 +278,10 @@ def assign(StudentFullName, Certificate, Month, Year, LastName, YearOfGraduation
 
     termNumber  = str(deTERMine(Month))
     Suffix      = deTERMineSUFFIX(Month)
+    global term
+    if term is not None:
+        termNumber = term
+        Suffix = manualNumberSuffix(termNumber)
     SchoolYear  = schoolYearCalc(Year, Month)
 
     # old_text             Replacement, Font, Size, Boldness, Superscript
@@ -305,7 +327,7 @@ def readsheetmerge(sheet, Month, Years):
     with open(sheet, encoding='utf-8-sig') as csvfile:
         reader = csv.DictReader(csvfile)
         for row in reader:
-            SFN = row['StudentFullName']
+            SFN = row['Full Name']
             Certificate = row['Certificate']
             LastName = SFN.split()[-1]
             YearOfGraduation = row['Year']
@@ -320,8 +342,13 @@ def assignMerge(StudentFullName, Certificate, Month, Year, LastName, YearOfGradu
     # string, string, string, string, string
     doc = Document(Template)
 
+
     termNumber  = str(deTERMine(Month))
     Suffix      = deTERMineSUFFIX(Month)
+    global term
+    if term is not None:
+        termNumber = term
+        Suffix = manualNumberSuffix(termNumber)
     SchoolYear  = schoolYearCalc(Year, Month)
 
     # toReplace             Replacement, Font, Size, Boldness, Superscript
@@ -353,7 +380,11 @@ def createCertificates(spreadsheet, month, year):
             reader = csv.DictReader(csvfile)
             first_row = next(reader)
             YearOfGraduation = first_row['Year']  # just grab the first row's year
+
         termNumber = str(deTERMine(month))
+        global term
+        if term is not None:
+            termNumber = term
 
         output_folder = Path("output")
         output_folder.mkdir(parents=True, exist_ok=True)
@@ -387,6 +418,13 @@ if __name__ == '__main__':
     # print(monthCorrected)
 
     fileCheck()
+    print("Template Directory: " + str(Template))
+    print("Spreadsheet Directory: " + str(SpreadSheet))
+    print("Years: " + str(Years))
+    print("Month: " + str(month))
+    print("Term: " + term)
+
+    input("\nPress Enter to continue, if the information above is okay.")
 
     createCertificates(SpreadSheet, monthCorrected, Years)
     if needInfo:
